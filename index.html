@@ -1,1 +1,28 @@
-Hi ako si gab 
+<h1>CLICK GAME NI GAB!</h1>
+<p>Score mo: <span id="score">0</span></p>
+<p>Oras: <span id="time">10</span> seconds</p>
+<button onclick="pindot()" style="font-size:30px; padding:20px; background:yellow;">PINDUTIN MO AKO!</button>
+<p id="result"></p>
+
+<script>
+let score = 0;
+let time = 10;
+let naglaro = false;
+
+function pindot() {
+  if (time <= 0) return;
+  if (!naglaro) {
+    naglaro = true;
+    let timer = setInterval(function() {
+      time--;
+      document.getElementById("time").innerHTML = time;
+      if (time <= 0) {
+        clearInterval(timer);
+        document.getElementById("result").innerHTML = "TAPOS NA! Score mo: " + score + " - Galing mo pre!";
+      }
+    }, 1000);
+  }
+  score++;
+  document.getElementById("score").innerHTML = score;
+}
+</script>
